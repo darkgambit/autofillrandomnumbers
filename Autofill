@@ -1,0 +1,70 @@
+Sub RandomFillDynamic()
+    Dim rng As Range
+    Dim totalCount As Long
+    Dim count4 As Long, count3 As Long, count2 As Long, count1 As Long
+    Dim arr() As Variant
+    Dim i As Long, j As Long
+    Dim temp As Variant
+    
+    ' Prompt user to select range
+    On Error Resume Next
+    Set rng = Application.InputBox("Select the range to fill:", Type:=8)
+    On Error GoTo 0
+    
+    If rng Is Nothing Then
+        MsgBox "No range selected. Exiting..."
+        Exit Sub
+    End If
+    
+    totalCount = rng.Cells.Count
+    
+    ' Get counts for each number
+    count4 = Application.InputBox("Enter how many times to place 4:", Type:=1)
+    count3 = Application.InputBox("Enter how many times to place 3:", Type:=1)
+    count2 = Application.InputBox("Enter how many times to place 2:", Type:=1)
+    count1 = Application.InputBox("Enter how many times to place 1:", Type:=1)
+    
+    ' Validate total
+    If count4 + count3 + count2 + count1 <> totalCount Then
+        MsgBox "The total of all counts must equal " & totalCount & ".", vbCritical
+        Exit Sub
+    End If
+    
+    ' Fill array
+    ReDim arr(1 To totalCount)
+    j = 1
+    
+    For i = 1 To count4
+        arr(j) = 4
+        j = j + 1
+    Next i
+    
+    For i = 1 To count3
+        arr(j) = 3
+        j = j + 1
+    Next i
+    
+    For i = 1 To count2
+        arr(j) = 2
+        j = j + 1
+    Next i
+    
+    For i = 1 To count1
+        arr(j) = 1
+        j = j + 1
+    Next i
+    
+    ' Shuffle array
+    Randomize
+    For i = totalCount To 2 Step -1
+        j = Int(Rnd() * i) + 1
+        temp = arr(i)
+        arr(i) = arr(j)
+        arr(j) = temp
+    Next i
+    
+    ' Output to selected range
+    rng.Value = Application.WorksheetFunction.Transpose(arr)
+    
+    MsgBox "Values placed randomly in " & rng.Address & "!"
+End Sub
